@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نتائج الامتحانات — المرحلة الإعدادية 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c1:#0A2342;--c2:#1565C0;--c3:#1E88E5;--c4:#42A5F5;
+  --gold:#F9A825;--gold2:#FFD54F;
+  --green:#00897B;--green2:#26A69A;
+  --red:#C62828;--red2:#EF5350;
+  --bg:#F0F4F8;--bg2:#E3EAF2;--bg3:#fff;
+  --text:#0A2342;--text2:#455A64;--text3:#78909C;
+  --border:#CFD8DC;--radius:12px;--shadow:0 2px 12px rgba(10,35,66,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;background:var(--c1);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s}
+#loader.hide{opacity:0;pointer-events:none}
+.loader-logo{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--c2),var(--c4));display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:20px;animation:pulse 1.5s infinite}
+.loader-text{color:#fff;font-size:18px;font-weight:600;margin-bottom:8px}
+.loader-sub{color:rgba(255,255,255,.6);font-size:13px}
+.loader-bar{width:200px;height:3px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:20px;overflow:hidden}
+.loader-fill{height:100%;background:var(--gold);border-radius:2px;animation:load 1.5s ease forwards}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes load{from{width:0}to{width:100%}}
+
+/* ===== NAV ===== */
+nav{background:var(--c1);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.nav-brand{display:flex;align-items:center;gap:10px;color:#fff}
+.nav-brand-icon{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--c3),var(--c4));display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-brand-text{font-size:15px;font-weight:700;line-height:1.2}
+.nav-brand-sub{font-size:11px;color:rgba(255,255,255,.6);font-weight:400}
+.nav-links{display:flex;gap:4px}
+.nav-btn{padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:13px;font-weight:500;transition:all .2s}
+.nav-btn.active{background:var(--c2);color:#fff}
+.nav-btn:not(.active){background:rgba(255,255,255,.08);color:rgba(255,255,255,.8)}
+.nav-btn:not(.active):hover{background:rgba(255,255,255,.15)}
+.nav-admin{padding:6px 14px;border-radius:8px;background:rgba(249,168,37,.15);border:1px solid rgba(249,168,37,.3);color:var(--gold2);font-family:'Cairo',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s}
+.nav-admin:hover{background:rgba(249,168,37,.25)}
+
+/* ===== PAGES ===== */
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== SEARCH PAGE ===== */
+.search-hero{background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 60%,var(--c3) 100%);padding:48px 24px 64px;text-align:center;position:relative;overflow:hidden}
+.search-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.04)}
+.search-hero::after{content:'';position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.03)}
+.hero-title{font-size:26px;font-weight:900;color:#fff;margin-bottom:6px}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.75);margin-bottom:32px}
+.search-card{background:#fff;border-radius:16px;padding:24px;max-width:480px;margin:0 auto;box-shadow:0 8px 40px rgba(0,0,0,.2)}
+.grade-tabs{display:flex;gap:8px;margin-bottom:16px}
+.grade-tab{flex:1;padding:10px;border-radius:8px;border:2px solid var(--border);background:#fff;font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .2s}
+.grade-tab.active{border-color:var(--c2);background:var(--c2);color:#fff}
+.search-row{display:flex;gap:8px}
+.search-input{flex:1;padding:12px 16px;border-radius:10px;border:2px solid var(--border);font-family:'Cairo',sans-serif;font-size:15px;text-align:center;outline:none;transition:border .2s;color:var(--text)}
+.search-input:focus{border-color:var(--c3)}
+.search-btn{padding:12px 24px;background:var(--c2);color:#fff;border:none;border-radius:10px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;white-space:nowrap}
+.search-btn:hover{background:var(--c1)}
+.search-err{color:var(--red);font-size:13px;margin-top:8px;text-align:center;min-height:18px}
+
+/* ===== RESULT AREA ===== */
+.result-wrap{max-width:700px;margin:-32px auto 40px;padding:0 16px}
+
+/* ===== CERTIFICATE CARD ===== */
+.cert{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
+.cert-header{background:linear-gradient(135deg,var(--c1),var(--c2));padding:20px 24px;display:flex;align-items:center;gap:16px}
+.cert-header-icon{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.cert-header-info{flex:1}
+.cert-header-info h2{font-size:17px;font-weight:700;color:#fff}
+.cert-header-info p{font-size:12px;color:rgba(255,255,255,.75);margin-top:2px}
+.cert-status-badge{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700}
+.cert-status-badge.pass{background:#E8F5E9;color:#1B5E20}
+.cert-status-badge.fail{background:#FFEBEE;color:#B71C1C}
+
+.cert-info-strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.cert-info-cell{padding:12px 14px;text-align:center;border-left:1px solid var(--border)}
+.cert-info-cell:last-child{border-left:none}
+.cert-info-cell .lbl{font-size:10px;color:var(--text3);margin-bottom:3px;letter-spacing:.03em}
+.cert-info-cell .val{font-size:13px;font-weight:600;color:var(--text)}
+.cert-info-cell .val.sm{font-size:11px}
+
+.cert-section{border-bottom:1px solid var(--border)}
+.cert-section-head{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--border)}
+.cert-section-head .dot{width:8px;height:8px;border-radius:50%}
+.cert-section-head span{font-size:11px;font-weight:600;color:var(--text2);letter-spacing:.04em}
+.cert-section-head .total-badge{margin-right:auto;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+
+.cert-col-head{display:grid;grid-template-columns:90px 1fr;background:var(--bg2);border-bottom:1px solid var(--border)}
+.cert-col-head .cn{padding:6px 12px;font-size:10px;color:var(--text3);border-left:1px solid var(--border)}
+.cert-col-head .cg{display:grid;grid-template-columns:repeat(4,1fr)}
+.cert-col-head .cg span{font-size:10px;color:var(--text3);text-align:center;padding:6px 4px;border-left:1px solid var(--border)}
+
+.cert-subj{display:grid;grid-template-columns:90px 1fr;border-bottom:1px solid var(--border)}
+.cert-subj:last-child{border-bottom:none}
+.cert-subj-name{padding:10px 12px;font-size:12px;font-weight:600;color:var(--text);background:var(--bg);border-left:1px solid var(--border);display:flex;align-items:center;line-height:1.3}
+.cert-grades{display:grid;grid-template-columns:repeat(4,1fr)}
+.cert-grade{padding:10px 6px;text-align:center;border-left:1px solid var(--border)}
+.cert-grade .gl{font-size:9px;color:var(--text3);margin-bottom:3px}
+.cert-grade .gv{font-size:13px;font-weight:600;color:var(--text)}
+.cert-grade .go{font-size:9px;color:var(--text3)}
+.cert-grade.act .gv{color:var(--c2);font-size:15px;font-weight:700}
+.cert-grade.act .go{color:var(--c4)}
+
+.cert-total-row{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--c2)}
+.cert-total-cell{padding:16px;text-align:center;border-left:1px solid var(--border)}
+.cert-total-cell:last-child{border-left:none}
+.cert-total-cell .tl{font-size:11px;color:var(--text3);margin-bottom:4px}
+.cert-total-cell .tv{font-size:28px;font-weight:900;color:var(--c1);line-height:1}
+.cert-total-cell .to{font-size:11px;color:var(--text3);margin-top:2px}
+
+.cert-fail-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#FFF3E0;border-top:1px solid #FFCC80}
+.cert-fail-bar .fi{color:#E65100;font-size:14px}
+.cert-fail-bar .ft{font-size:12px;color:#BF360C}
+.cert-fail-bar .fs{font-weight:700;color:#BF360C}
+
+.cert-footer{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--bg);border-top:1px solid var(--border)}
+.cert-footer .fl{font-size:11px;color:var(--text3)}
+.cert-footer .fr{font-size:10px;color:#B0BEC5;letter-spacing:.03em}
+
+/* print cert button */
+.print-cert-btn{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 20px;background:var(--c1);color:#fff;border:none;border-radius:10px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
+.print-cert-btn:hover{background:var(--c2)}
+.print-actions{display:flex;gap:8px;margin-top:12px}
+
+/* ===== ADMIN LOGIN ===== */
+.admin-login{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 60px);padding:24px}
+.login-card{background:#fff;border-radius:16px;padding:40px;width:360px;box-shadow:var(--shadow);text-align:center}
+.login-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--c2),var(--c4));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px}
+.login-title{font-size:20px;font-weight:700;margin-bottom:4px}
+.login-sub{font-size:13px;color:var(--text3);margin-bottom:24px}
+.login-input{width:100%;padding:12px 16px;border-radius:10px;border:2px solid var(--border);font-family:'Cairo',sans-serif;font-size:15px;text-align:center;outline:none;margin-bottom:12px}
+.login-input:focus{border-color:var(--c3)}
+.login-btn{width:100%;padding:12px;background:var(--c2);color:#fff;border:none;border-radius:10px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s}
+.login-btn:hover{background:var(--c1)}
+.login-err{color:var(--red);font-size:13px;margin-top:8px;min-height:18px}
+
+/* ===== ADMIN DASHBOARD ===== */
+.admin-wrap{max-width:1100px;margin:0 auto;padding:24px 16px}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:gap}
+.admin-title{font-size:22px;font-weight:800;color:var(--c1)}
+.admin-grade-switch{display:flex;gap:8px}
+.grade-switch-btn{padding:8px 20px;border-radius:8px;border:2px solid var(--border);background:#fff;font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.grade-switch-btn.active{border-color:var(--c2);background:var(--c2);color:#fff}
+
+/* stat cards */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid var(--border);position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%}
+.stat-card.blue::before{background:var(--c2)}
+.stat-card.green::before{background:var(--green)}
+.stat-card.red::before{background:var(--red)}
+.stat-card.gold::before{background:var(--gold)}
+.stat-icon{font-size:24px;margin-bottom:8px}
+.stat-val{font-size:28px;font-weight:900;color:var(--c1);line-height:1}
+.stat-lbl{font-size:12px;color:var(--text3);margin-top:4px}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* top 10 */
+.admin-section{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px;overflow:hidden}
+.admin-section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--bg)}
+.admin-section-head h3{font-size:15px;font-weight:700;color:var(--c1);display:flex;align-items:center;gap:8px}
+.top10-table{width:100%;border-collapse:collapse}
+.top10-table th{padding:8px 12px;font-size:11px;color:var(--text3);font-weight:600;background:var(--bg2);text-align:right;border-bottom:1px solid var(--border)}
+.top10-table td{padding:10px 12px;font-size:13px;border-bottom:1px solid var(--border)}
+.top10-table tr:last-child td{border-bottom:none}
+.top10-table tr:hover td{background:var(--bg)}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:700}
+.rank-1{background:#FFD700;color:#5D4037}
+.rank-2{background:#C0C0C0;color:#37474F}
+.rank-3{background:#CD7F32;color:#fff}
+.rank-other{background:var(--bg2);color:var(--text2)}
+.total-chip{padding:3px 10px;background:var(--c1);color:#fff;border-radius:12px;font-size:12px;font-weight:700}
+
+/* subject stats */
+.subj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:16px}
+.subj-card{border:1px solid var(--border);border-radius:10px;padding:14px;transition:box-shadow .2s}
+.subj-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.subj-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.subj-card-name{font-size:14px;font-weight:700;color:var(--c1)}
+.subj-card-max{font-size:11px;color:var(--text3)}
+.subj-stats-row{display:flex;gap:8px;margin-bottom:10px}
+.subj-stat{flex:1;text-align:center;background:var(--bg);border-radius:8px;padding:8px 4px}
+.subj-stat .sv{font-size:16px;font-weight:700;color:var(--c2)}
+.subj-stat .sl{font-size:10px;color:var(--text3);margin-top:2px}
+.pass-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.pass-fill{height:100%;border-radius:3px;transition:width .8s ease}
+.pass-labels{display:flex;justify-content:space-between;font-size:11px}
+.pass-labels .p{color:var(--green)}
+.pass-labels .f{color:var(--red)}
+
+/* upload area */
+.upload-area{border:2px dashed var(--border);border-radius:12px;padding:32px;text-align:center;cursor:pointer;transition:all .2s;margin:16px}
+.upload-area:hover{border-color:var(--c3);background:var(--bg)}
+.upload-area.drag{border-color:var(--c3);background:#E3F2FD}
+.upload-icon{font-size:40px;margin-bottom:12px}
+.upload-title{font-size:15px;font-weight:600;margin-bottom:4px}
+.upload-sub{font-size:13px;color:var(--text3)}
+.upload-btn-wrap{margin-top:16px}
+.upload-file-btn{padding:10px 24px;background:var(--c2);color:#fff;border:none;border-radius:10px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+.upload-status{margin-top:12px;font-size:13px;color:var(--green);font-weight:600;min-height:20px}
+
+/* class filter */
+.filter-bar{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:center}
+.filter-label{font-size:12px;color:var(--text3);font-weight:600;white-space:nowrap}
+.filter-btn{padding:4px 12px;border-radius:16px;border:1px solid var(--border);background:#fff;font-family:'Cairo',sans-serif;font-size:12px;cursor:pointer;transition:all .15s}
+.filter-btn.active{background:var(--c2);border-color:var(--c2);color:#fff}
+
+/* student search in admin */
+.admin-search-wrap{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:8px}
+.admin-search-input{flex:1;padding:8px 14px;border-radius:8px;border:1px solid var(--border);font-family:'Cairo',sans-serif;font-size:14px;outline:none}
+.admin-search-input:focus{border-color:var(--c3)}
+.students-table-wrap{overflow-x:auto;max-height:420px;overflow-y:auto}
+.students-table{width:100%;border-collapse:collapse;font-size:13px}
+.students-table th{padding:8px 10px;background:var(--bg2);font-size:11px;color:var(--text3);font-weight:600;text-align:right;border-bottom:1px solid var(--border);position:sticky;top:0}
+.students-table td{padding:8px 10px;border-bottom:1px solid var(--border)}
+.students-table tr:hover td{background:var(--bg)}
+.status-p{color:var(--green);font-weight:600}
+.status-f{color:var(--red);font-weight:600}
+.logout-btn{padding:6px 14px;background:rgba(198,40,40,.1);color:var(--red);border:1px solid rgba(198,40,40,.2);border-radius:8px;font-family:'Cairo',sans-serif;font-size:13px;cursor:pointer}
+
+/* ===== PRINT STYLES ===== */
+@media print{
+  body *{visibility:hidden}
+  .print-target,  .print-target *{visibility:visible}
+  .print-target{position:fixed;top:0;right:0;left:0;width:100%;font-size:11px}
+  nav,.search-hero,.print-actions,#loader{display:none!important}
+  .cert{box-shadow:none;border:1px solid #ccc}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .cert-info-strip{grid-template-columns:1fr 1fr}
+  .cert-info-cell:nth-child(2){border-left:none}
+  .cert-info-cell:nth-child(3){border-top:1px solid var(--border)}
+  .cert-info-cell:nth-child(4){border-top:1px solid var(--border)}
+  .subj-grid{grid-template-columns:1fr}
+  .cert-col-head .cg span,.cert-grades{grid-template-columns:repeat(4,1fr)}
+  .hero-title{font-size:20px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">🏫</div>
+  <div class="loader-text">نتائج الامتحانات 2026</div>
+  <div class="loader-sub">المرحلة الإعدادية</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-brand-icon">🏫</div>
+    <div>
+      <div class="nav-brand-text">نتائج الإعدادية</div>
+      <div class="nav-brand-sub">العام الدراسي 2025/2026</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('search')">🔍 البحث</button>
+    <button class="nav-btn" onclick="showPage('admin-login')">⚙️ الأدمن</button>
+  </div>
+</nav>
+
+<!-- SEARCH PAGE -->
+<div id="page-search" class="page active">
+  <div class="search-hero">
+    <div class="hero-title">🎓 نتائج امتحانات آخر العام 2026</div>
+    <div class="hero-sub">المرحلة الإعدادية — ابحث برقم الجلوس</div>
+    <div class="search-card">
+      <div class="grade-tabs">
+        <button class="grade-tab active" onclick="setGrade('1ع',this)">الصف الأول الإعدادي</button>
+        <button class="grade-tab" onclick="setGrade('2ع',this)">الصف الثاني الإعدادي</button>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="seatInput" type="number" placeholder="أدخل رقم الجلوس">
+        <button class="search-btn" onclick="doSearch()">بحث</button>
+      </div>
+      <div class="search-err" id="searchErr"></div>
+    </div>
+  </div>
+  <div class="result-wrap" id="resultWrap"></div>
+</div>
+
+<!-- ADMIN LOGIN PAGE -->
+<div id="page-admin-login" class="page">
+  <div class="admin-login">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <div class="login-title">لوحة التحكم</div>
+      <div class="login-sub">أدخل كلمة المرور للدخول</div>
+      <input class="login-input" id="pwInput" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="login-btn" onclick="doLogin()">دخول</button>
+      <div class="login-err" id="loginErr"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD PAGE -->
+<div id="page-admin" class="page">
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <div class="admin-title" id="adminTitle">📊 لوحة التحكم — الصف الأول الإعدادي</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="admin-grade-switch">
+          <button class="grade-switch-btn active" id="gsw1" onclick="switchAdminGrade('1ع')">1ع</button>
+          <button class="grade-switch-btn" id="gsw2" onclick="switchAdminGrade('2ع')">2ع</button>
+        </div>
+        <button class="logout-btn" onclick="doLogout()">خروج</button>
+      </div>
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <!-- TOP 10 -->
+    <div class="admin-section">
+      <div class="admin-section-head">
+        <h3>🥇 العشرة الأوائل</h3>
+      </div>
+      <table class="top10-table">
+        <thead><tr>
+          <th>الترتيب</th><th>الاسم</th><th>رقم الجلوس</th><th>الفصل</th><th>اللغة</th><th>المجموع</th>
+        </tr></thead>
+        <tbody id="top10Body"></tbody>
+      </table>
+    </div>
+
+    <!-- SUBJECT STATS -->
+    <div class="admin-section">
+      <div class="admin-section-head">
+        <h3>📚 إحصاءات المواد</h3>
+      </div>
+      <div class="subj-grid" id="subjGrid"></div>
+    </div>
+
+    <!-- ALL STUDENTS -->
+    <div class="admin-section">
+      <div class="admin-section-head">
+        <h3>👥 جميع الطلاب</h3>
+        <span id="studentCount" style="font-size:12px;color:var(--text3)"></span>
+      </div>
+      <div class="filter-bar" id="classFilter"></div>
+      <div class="admin-search-wrap">
+        <input class="admin-search-input" id="adminSearch" placeholder="ابحث باسم الطالب أو رقم الجلوس..." oninput="filterStudents()">
+      </div>
+      <div class="students-table-wrap">
+        <table class="students-table">
+          <thead><tr>
+            <th>م</th><th>الاسم</th><th>الجلوس</th><th>الفصل</th><th>المجموع/280</th><th>الحالة</th><th>مواد الرسوب</th>
+          </tr></thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UPDATE DATA -->
+    <div class="admin-section">
+      <div class="admin-section-head">
+        <h3>📁 تحديث البيانات</h3>
+      </div>
+      <div class="upload-area" id="uploadArea" onclick="document.getElementById('xlsxInput').click()">
+        <div class="upload-icon">📊</div>
+        <div class="upload-title">ارفع ملف Excel الجديد</div>
+        <div class="upload-sub">اضغط لاختيار ملف .xlsx أو اسحبه هنا</div>
+        <div class="upload-btn-wrap">
+          <button class="upload-file-btn" onclick="event.stopPropagation();document.getElementById('xlsxInput').click()">اختر ملف</button>
+        </div>
+        <input type="file" id="xlsxInput" accept=".xlsx" style="display:none" onchange="handleUpload(event)">
+      </div>
+      <div class="upload-status" id="uploadStatus"></div>
+      <div style="padding:0 16px 16px;font-size:12px;color:var(--text3);line-height:1.8">
+        <strong>تعليمات التحديث:</strong><br>
+        ١. ارفع ملف Excel الجديد أعلاه<br>
+        ٢. سيتم قراءة البيانات تلقائياً وتحديث كل الإحصاءات<br>
+        ٣. لحفظ التحديث دائماً: ارفع ملف data.json الجديد على GitHub
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const ADMIN_PASS = 'school2026';
+let DATA = null;
+let currentGrade = '1ع';
+let adminGrade = '1ع';
+let allStudentsFiltered = [];
+let activeClassFilter = 'all';
+
+// ===== LOAD DATA =====
+async function loadData() {
+  try {
+    const res = await fetch('data.json');
+    if (!res.ok) throw new Error('not found');
+    DATA = await res.json();
+    console.log('✅ data.json loaded');
+  } catch(e) {
+    console.warn('data.json not found, using demo mode');
+    DATA = null;
+  }
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1500);
+}
+
+// ===== NAVIGATION =====
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  if(name === 'search') btns[0].classList.add('active');
+  else btns[1].classList.add('active');
+}
+
+// ===== GRADE SELECT =====
+function setGrade(g, el) {
+  currentGrade = g;
+  document.querySelectorAll('.grade-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('resultWrap').innerHTML = '';
+  document.getElementById('searchErr').textContent = '';
+}
+
+// ===== SEARCH =====
+function doSearch() {
+  const seat = document.getElementById('seatInput').value.trim();
+  const errEl = document.getElementById('searchErr');
+  const wrap = document.getElementById('resultWrap');
+  errEl.textContent = '';
+  wrap.innerHTML = '';
+  if (!seat) { errEl.textContent = 'من فضلك أدخل رقم الجلوس'; return; }
+  if (!DATA) { errEl.textContent = 'البيانات غير محملة. تأكد من وجود data.json'; return; }
+  const students = DATA.grades[currentGrade]?.students || [];
+  const s = students.find(x => String(x.seat) === seat);
+  if (!s) { errEl.textContent = 'رقم الجلوس غير موجود في ' + currentGrade; return; }
+  wrap.innerHTML = buildCert(s);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('seatInput').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
+  document.getElementById('pwInput').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+});
+
+// ===== BUILD CERTIFICATE =====
+function fv(v) {
+  if (v === null || v === undefined || v === '') return '—';
+  const n = parseFloat(v);
+  if (isNaN(n)) return String(v);
+  return Number.isInteger(n) ? String(n) : n.toFixed(1);
+}
+
+function subjRow(name, sub) {
+  if (!sub) return '';
+  return `<div class="cert-subj">
+    <div class="cert-subj-name">${name}</div>
+    <div class="cert-grades">
+      <div class="cert-grade"><div class="gl">أعمال السنة</div><div class="gv">${fv(sub.a2)}</div><div class="go">/70</div></div>
+      <div class="cert-grade"><div class="gl">امتحان ت2</div><div class="gv">${fv(sub.ex2)}</div><div class="go">/30</div></div>
+      <div class="cert-grade"><div class="gl">مجموع ت2</div><div class="gv">${fv(sub.tot2)}</div><div class="go">/100</div></div>
+      <div class="cert-grade act"><div class="gl">المجموع الفعلي</div><div class="gv">${fv(sub.act)}</div><div class="go">/${sub.max}</div></div>
+    </div>
+  </div>`;
+}
+
+function otherSubjRow(name, sub) {
+  if (!sub) return '';
+  const act = sub.act !== undefined ? sub.act : sub;
+  const mx = sub.max || 40;
+  return `<div class="cert-subj">
+    <div class="cert-subj-name">${name}</div>
+    <div class="cert-grades" style="grid-template-columns:1fr">
+      <div class="cert-grade act" style="border-left:none"><div class="gl">المجموع الفعلي</div><div class="gv">${fv(act)}</div><div class="go">/${mx}</div></div>
+    </div>
+  </div>`;
+}
+
+function buildCert(s) {
+  const isPass = String(s.status).includes('ناجح');
+  const mainSubjs = [
+    ['اللغة العربية', s.arabic],
+    ['اللغة الإنجليزية', s.english],
+    ['الدراسات الاجتماعية', s.studies],
+    ['الرياضيات', s.math],
+    ['العلوم', s.science],
+  ];
+  const otherSubjs = [
+    ['التربية الدينية', s.religion],
+    ['الحاسب الآلي', s.computer],
+    ['مستوى اللغة الإنجليزية', s.level_e],
+    ['اللغة الثانية', s.lang2],
+    ['التربية الفنية', s.art],
+  ];
+  if (s.sport) otherSubjs.push(['التربية الرياضية', {act: s.sport, max: '—'}]);
+  if (s.music) otherSubjs.push(['التربية الموسيقية', {act: s.music, max: '—'}]);
+
+  return `<div class="cert print-target">
+    <div class="cert-header">
+      <div class="cert-header-icon">📋</div>
+      <div class="cert-header-info">
+        <h2>كشف درجات — ${s.grade}</h2>
+        <p>امتحانات آخر العام 2025/2026</p>
+      </div>
+      <span class="cert-status-badge ${isPass?'pass':'fail'}">${s.status || '—'}</span>
+    </div>
+    <div class="cert-info-strip">
+      <div class="cert-info-cell"><div class="lbl">اسم الطالب</div><div class="val sm">${s.name}</div></div>
+      <div class="cert-info-cell"><div class="lbl">رقم الجلوس</div><div class="val">${s.seat}</div></div>
+      <div class="cert-info-cell"><div class="lbl">الفصل</div><div class="val">${s.class}</div></div>
+      <div class="cert-info-cell"><div class="lbl">اللغة الثانية</div><div class="val">${s.lang}</div></div>
+    </div>
+
+    <div class="cert-section">
+      <div class="cert-section-head">
+        <div class="dot" style="background:var(--c2)"></div>
+        <span>المواد الأساسية</span>
+        <span class="total-badge" style="background:var(--bg2);color:var(--c1);padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;margin-right:auto">المجموع من 280</span>
+      </div>
+      <div class="cert-col-head">
+        <div class="cn">المادة</div>
+        <div class="cg"><span>أعمال السنة/70</span><span>امتحان ت2/30</span><span>مجموع ت2/100</span><span>المجموع الفعلي</span></div>
+      </div>
+      ${mainSubjs.map(([n,s]) => subjRow(n,s)).join('')}
+      <div class="cert-total-row">
+        <div class="cert-total-cell"><div class="tl">المجموع الكلي للمواد الأساسية</div><div class="tv">${fv(s.total280)}</div><div class="to">من 280</div></div>
+        <div class="cert-total-cell"><div class="tl">الحالة النهائية</div><div class="tv" style="font-size:20px;color:${isPass?'var(--green)':'var(--red)'}">${s.status||'—'}</div></div>
+      </div>
+    </div>
+
+    <div class="cert-section">
+      <div class="cert-section-head">
+        <div class="dot" style="background:var(--green)"></div>
+        <span>المواد الأخرى — غير محسوبة في المجموع</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr)">
+        ${otherSubjs.map(([n,s]) => `<div class="cert-subj" style="border-left:1px solid var(--border)">
+          <div style="padding:8px 12px">
+            <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:4px">${n}</div>
+            <div style="font-size:16px;font-weight:700;color:var(--c2)">${fv(s?.act !== undefined ? s.act : s)} <span style="font-size:10px;color:var(--text3)">/ ${s?.max||40}</span></div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    ${s.fail_subs ? `<div class="cert-fail-bar"><span class="fi">⚠️</span><span class="ft">مواد الرسوب: <span class="fs">${s.fail_subs}</span></span></div>` : ''}
+    <div class="cert-footer"><span class="fl">العام الدراسي 2025/2026</span><span class="fr">Shenoda Abdalla</span></div>
+  </div>
+  <div class="print-actions">
+    <button class="print-cert-btn" onclick="window.print()">🖨️ طباعة الشهادة</button>
+  </div>`;
+}
+
+// ===== ADMIN LOGIN =====
+function doLogin() {
+  const pw = document.getElementById('pwInput').value;
+  if (pw === ADMIN_PASS) {
+    showPage('admin');
+    renderAdmin();
+  } else {
+    document.getElementById('loginErr').textContent = 'كلمة المرور غير صحيحة';
+  }
+}
+function doLogout() {
+  document.getElementById('pwInput').value = '';
+  showPage('admin-login');
+}
+
+// ===== ADMIN RENDER =====
+function switchAdminGrade(g) {
+  adminGrade = g;
+  document.getElementById('gsw1').classList.toggle('active', g==='1ع');
+  document.getElementById('gsw2').classList.toggle('active', g==='2ع');
+  document.getElementById('adminTitle').textContent = `📊 لوحة التحكم — الصف ${g==='1ع'?'الأول':'الثاني'} الإعدادي`;
+  activeClassFilter = 'all';
+  renderAdmin();
+}
+
+function renderAdmin() {
+  if (!DATA) return;
+  const grade = DATA.grades[adminGrade];
+  const stats = grade.stats;
+  renderStats(stats);
+  renderTop10(stats.top10);
+  renderSubjStats(stats.subjects);
+  renderClassFilter(grade.students);
+  filterStudents();
+}
+
+function renderStats(s) {
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card blue"><div class="stat-icon">👥</div><div class="stat-val">${s.total}</div><div class="stat-lbl">إجمالي الطلاب</div></div>
+    <div class="stat-card green"><div class="stat-icon">✅</div><div class="stat-val">${s.passed}</div><div class="stat-lbl">ناجح</div><div class="stat-sub">نسبة ${s.pass_rate}%</div></div>
+    <div class="stat-card red"><div class="stat-icon">❌</div><div class="stat-val">${s.failed}</div><div class="stat-lbl">راسب</div><div class="stat-sub">${(100-s.pass_rate).toFixed(1)}%</div></div>
+    <div class="stat-card gold"><div class="stat-icon">📈</div><div class="stat-val">${s.avg}</div><div class="stat-lbl">متوسط الدرجات</div><div class="stat-sub">أعلى: ${s.highest}</div></div>`;
+}
+
+function renderTop10(top10) {
+  const badges = ['rank-1','rank-2','rank-3'];
+  document.getElementById('top10Body').innerHTML = top10.map(t =>
+    `<tr>
+      <td><span class="rank-badge ${t.rank<=3?badges[t.rank-1]:'rank-other'}">${t.rank}</span></td>
+      <td style="font-weight:600">${t.name}</td>
+      <td>${t.seat}</td>
+      <td>فصل ${t.class}</td>
+      <td>${t.lang||'—'}</td>
+      <td><span class="total-chip">${t.total}</span></td>
+    </tr>`).join('');
+}
+
+function renderSubjStats(subjects) {
+  const keys = ['arabic','english','studies','math','science','religion','computer','level_e','lang2','art'];
+  document.getElementById('subjGrid').innerHTML = keys.map(k => {
+    const s = subjects[k];
+    if (!s) return '';
+    const pct = s.count ? Math.round(s.pass_count/s.count*100) : 0;
+    return `<div class="subj-card">
+      <div class="subj-card-head"><span class="subj-card-name">${s.name}</span><span class="subj-card-max">من ${s.max}</span></div>
+      <div class="subj-stats-row">
+        <div class="subj-stat"><div class="sv">${s.avg}</div><div class="sl">المتوسط</div></div>
+        <div class="subj-stat"><div class="sv" style="color:var(--green)">${s.highest}</div><div class="sl">الأعلى</div></div>
+        <div class="subj-stat"><div class="sv" style="color:var(--red)">${s.lowest}</div><div class="sl">الأدنى</div></div>
+        <div class="subj-stat"><div class="sv">${pct}%</div><div class="sl">نجاح</div></div>
+      </div>
+      <div class="pass-bar"><div class="pass-fill" style="width:${pct}%;background:${pct>=70?'var(--green)':pct>=50?'var(--gold)':'var(--red)'}"></div></div>
+      <div class="pass-labels"><span class="p">✓ ناجح: ${s.pass_count}</span><span class="f">✗ راسب: ${s.fail_count}</span></div>
+    </div>`;
+  }).join('');
+}
+
+function renderClassFilter(students) {
+  const classes = [...new Set(students.map(s=>s.class).filter(Boolean))].sort((a,b)=>parseInt(a)-parseInt(b));
+  document.getElementById('classFilter').innerHTML =
+    `<span class="filter-label">تصفية بالفصل:</span>
+    <button class="filter-btn ${activeClassFilter==='all'?'active':''}" onclick="setClassFilter('all',this)">الكل</button>
+    ${classes.map(c=>`<button class="filter-btn ${activeClassFilter===c?'active':''}" onclick="setClassFilter('${c}',this)">فصل ${c}</button>`).join('')}`;
+}
+
+function setClassFilter(cls, el) {
+  activeClassFilter = cls;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  filterStudents();
+}
+
+function filterStudents() {
+  if (!DATA) return;
+  const q = document.getElementById('adminSearch').value.trim().toLowerCase();
+  let list = DATA.grades[adminGrade].students;
+  if (activeClassFilter !== 'all') list = list.filter(s=>s.class===activeClassFilter);
+  if (q) list = list.filter(s=>s.name.includes(q)||String(s.seat).includes(q));
+  allStudentsFiltered = list;
+  document.getElementById('studentCount').textContent = `(${list.length} طالب)`;
+  document.getElementById('studentsBody').innerHTML = list.slice(0,200).map((s,i)=>
+    `<tr>
+      <td>${i+1}</td>
+      <td style="font-weight:500">${s.name}</td>
+      <td>${s.seat}</td>
+      <td>فصل ${s.class}</td>
+      <td><strong>${fv(s.total280)}</strong></td>
+      <td class="${String(s.status).includes('ناجح')?'status-p':'status-f'}">${s.status||'—'}</td>
+      <td style="font-size:11px;color:var(--red2)">${s.fail_subs||''}</td>
+    </tr>`).join('') +
+    (list.length > 200 ? `<tr><td colspan="7" style="text-align:center;padding:12px;color:var(--text3);font-size:13px">... و${list.length-200} طالب آخر (استخدم البحث للتصفية)</td></tr>` : '');
+}
+
+// ===== EXCEL UPLOAD & PARSE =====
+function handleUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const status = document.getElementById('uploadStatus');
+  status.textContent = '⏳ جاري قراءة الملف...';
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const wb = XLSX.read(ev.target.result, {type:'array'});
+      const gradeName = adminGrade;
+      const sheetName = wb.SheetNames.find(n=>n.includes(gradeName.replace('ع','')) || n===gradeName) || wb.SheetNames[0];
+      const ws = wb.Sheets[sheetName];
+      const rows = XLSX.utils.sheet_to_json(ws, {header:1, defval:null});
+      const students = parseExcelRows(rows, gradeName);
+      if (!DATA) DATA = {updated:'',school:'',grades:{'1ع':{students:[],stats:{}},'2ع':{students:[],stats:{}}}};
+      DATA.grades[gradeName].students = students;
+      DATA.grades[gradeName].stats = calcStats(students);
+      DATA.updated = new Date().toISOString().split('T')[0];
+      status.innerHTML = `✅ تم تحديث ${students.length} طالب في ${gradeName}! <a href="#" onclick="downloadJson()" style="color:var(--c2);font-weight:600">تحميل data.json الجديد</a>`;
+      renderAdmin();
+    } catch(err) {
+      status.textContent = '❌ خطأ في قراءة الملف: ' + err.message;
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function parseExcelRows(rows, grade) {
+  const students = [];
+  const n = (v,d=1)=>{if(v===null||v===undefined)return null;try{return Math.round(parseFloat(v)*10)/10;}catch{return null;}};
+  for(let i=5;i<rows.length;i++){
+    const row=rows[i];
+    if(!row||!row[0])continue;
+    let seat;try{seat=parseInt(row[2]);}catch{continue;}
+    if(!seat||isNaN(seat))continue;
+    students.push({
+      grade,num:row[0],name:String(row[1]||'').trim(),seat,
+      class:String(row[3]||'').trim(),lang:String(row[4]||'').trim(),
+      arabic: {a2:n(row[21]),ex2:n(row[22]),tot2:n(row[23]),act:n(row[24]),max:80},
+      english:{a2:n(row[36]),ex2:n(row[37]),tot2:n(row[38]),act:n(row[39]),max:60},
+      studies:{a2:n(row[51]),ex2:n(row[52]),tot2:n(row[53]),act:n(row[54]),max:40},
+      math:   {a2:n(row[66]),ex2:n(row[67]),tot2:n(row[68]),act:n(row[69]),max:60},
+      science:{act:n(row[88]),max:40},
+      religion:{act:n(row[110]),max:40},
+      computer:{act:n(row[128]),max:40},
+      level_e:{act:n(row[143]),max:40},
+      lang2:{act:n(row[158]),max:40},
+      art:{act:n(row[173]),max:40},
+      sport:n(row[174]),music:n(row[175]),
+      total280:n(row[177]),
+      status:String(row[178]||'').trim(),
+      fail_subs:String(row[179]||'').trim(),
+    });
+  }
+  return students;
+}
+
+function calcStats(students){
+  const totals=students.map(s=>s.total280).filter(v=>v!==null);
+  const passed=students.filter(s=>String(s.status).includes('ناجح')).length;
+  const failed=students.filter(s=>String(s.status).includes('راسب')).length;
+  const top10=students.slice().sort((a,b)=>(b.total280||0)-(a.total280||0)).slice(0,10).map((s,i)=>({rank:i+1,name:s.name,seat:s.seat,class:s.class,total:s.total280,lang:s.lang}));
+  const skeys=['arabic','english','studies','math','science','religion','computer','level_e','lang2','art'];
+  const snames={arabic:'لغة عربية',english:'لغة إنجليزية',studies:'دراسات',math:'رياضيات',science:'علوم',religion:'تربية دينية',computer:'حاسب آلي',level_e:'مستوى E',lang2:'لغة ثانية',art:'تربية فنية'};
+  const subjects={};
+  for(const k of skeys){
+    const acts=students.map(s=>s[k]?.act).filter(v=>v!==null&&v!==undefined&&typeof v==='number');
+    const mx=students[0]?.[k]?.max||40;
+    subjects[k]={name:snames[k],max:mx,avg:acts.length?Math.round(acts.reduce((a,b)=>a+b,0)/acts.length*10)/10:0,highest:acts.length?Math.max(...acts):0,lowest:acts.length?Math.min(...acts):0,pass_count:acts.filter(a=>a>=mx/2).length,fail_count:acts.filter(a=>a<mx/2).length,count:acts.length};
+  }
+  return{total:students.length,passed,failed,avg:totals.length?Math.round(totals.reduce((a,b)=>a+b,0)/totals.length*10)/10:0,highest:totals.length?Math.max(...totals):0,pass_rate:students.length?Math.round(passed/students.length*1000)/10:0,top10,subjects};
+}
+
+function downloadJson(){
+  const blob=new Blob([JSON.stringify(DATA,null,0)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='data.json';a.click();
+}
+
+// ===== INIT =====
+loadData();
+</script>
+</body>
+</html>
